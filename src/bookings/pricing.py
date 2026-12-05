@@ -7,10 +7,15 @@ EVENING_START = 18
 EVENING_EXTRA = 5
 
 
+def is_large(room):
+    """Large rooms cost LARGE_ROOM_RATE an hour."""
+    return room.seats >= LARGE_ROOM_SEATS
+
+
 def booking_price(room, start_hour, end_hour):
     """Price of one booking of `room` from start_hour to end_hour."""
     hours = end_hour - start_hour
-    rate = LARGE_ROOM_RATE if room.seats >= LARGE_ROOM_SEATS else HOURLY_RATE
+    rate = LARGE_ROOM_RATE if is_large(room) else HOURLY_RATE
     price = rate * hours
     evening_hours = max(0, end_hour - max(start_hour, EVENING_START))
     price += EVENING_EXTRA * evening_hours
