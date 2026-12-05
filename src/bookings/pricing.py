@@ -9,7 +9,7 @@ EVENING_EXTRA = 5
 
 def is_large(room):
     """Large rooms cost LARGE_ROOM_RATE an hour."""
-    return room.seats > LARGE_ROOM_SEATS
+    return room.seats >= LARGE_ROOM_SEATS
 
 
 def booking_price(room, start_hour, end_hour):
