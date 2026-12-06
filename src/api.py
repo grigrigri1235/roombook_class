@@ -67,3 +67,20 @@ def cancel_booking(booking_id, now=None):
     booking.cancelled = True
     send_cancellation(booking, refunded)
     return refunded
+
+
+def join_waitlist(user, room_id):
+    store.room(room_id)
+    if room_id not in store.waitlists:
+        store.waitlists[room_id] = []
+    if user not in store.waitlists[room_id]:
+        store.waitlists[room_id].append(user)
+    return user
+
+
+def next_in_line(room_id):
+    store.room(room_id)
+    waitlist = store.waitlists.get(room_id)
+    if not waitlist:
+        return None
+    return waitlist.pop(0)

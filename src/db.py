@@ -22,6 +22,7 @@ class Store:
         self.path = Path(path or load_config()["db"]["path"])
         self.rooms = list(SEED_ROOMS)
         self.bookings = {}
+        self.waitlists = {}
         self._next_number = 1
 
     def room(self, room_id):
@@ -58,7 +59,7 @@ class Store:
             for b in self.bookings.values()
         ]
         with open(self.path, "w", encoding="utf-8") as f:
-            json.dump({"next_number": self._next_number, "bookings": rows}, f, indent=2)
+            json.dump({"next_number": self._next_number, "bookings": rows, "waitlists": self.waitlists}, f, indent=2)
 
     def load(self):
         if not self.path.exists():
@@ -66,6 +67,7 @@ class Store:
         with open(self.path, encoding="utf-8") as f:
             data = json.load(f)
         self._next_number = data["next_number"]
+        self.waitlists = data.get("waitlists", {})
         for row in data["bookings"]:
             booking = Booking(
                 row["id"],
